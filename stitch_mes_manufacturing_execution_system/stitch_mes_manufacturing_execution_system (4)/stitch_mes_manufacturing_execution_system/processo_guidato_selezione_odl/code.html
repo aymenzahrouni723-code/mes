@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guided Workflow Process - Seleziona ODL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1B4F72',
+                        'primary-light': '#2E86C1',
+                        success: '#17A589',
+                        warning: '#F39C12',
+                        danger: '#E74C3C',
+                        surface: '#FFFFFF',
+                        background: '#F8FAFC',
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-slate-800 font-body flex h-screen overflow-hidden selection:bg-primary/20">
+<!-- SideNavBar (Simulated from {{DATA:COMPONENTS:COMPONENTS_15}} intent) -->
+<nav class="h-screen w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col py-6 shrink-0 z-20 hidden md:flex">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-headline font-black text-[#1B4F72] dark:text-blue-300 tracking-tight">MES Premium</h1>
+<p class="text-sm text-slate-500 mt-1 font-label">Plant 01 • CNC-01</p>
+</div>
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold overflow-hidden">
+<img alt="Marco Rossi" class="w-full h-full object-cover" data-alt="A professional headshot of an industrial machine operator in a modern factory setting. The operator, Marco Rossi, is wearing a clean blue uniform and safety glasses. Bright, even lighting. White background. High resolution, detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBohegbwppBLNqITFW1snfN2Nw7osKWyp-nT9PBNgRP2WxaAjT4Cch4PPDcISIpUw7cqmkmBDY_Gw_3IMzMqCvwc4ajazxHm7RGCr7bYSQmkp2MQ7DSYCL5DymHT2q0m0ovp6wts3iO6jCOT2sTSUjcP37uH7lcVlMznnBZuTQcYGJCuru9KJiinSWh8fTfuOC8yr54G3A2XJKFg50vUXZn_cBVrVLcfG66CVlJGPhmzNuKvFdx5Jo8KCvJhG9DAARPMNpffKFW7NM"/>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Marco Rossi</p>
+<p class="text-xs text-slate-500">Operator ID: 2491</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors font-body text-body" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-slate-50 text-[#17A589] border-r-4 border-[#17A589] font-bold transition-colors" href="#">
+<span class="material-symbols-outlined">factory</span>
+<span>Production</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors font-body text-body" href="#">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Quality</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors font-body text-body" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors font-body text-body" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span>Reports</span>
+</a>
+</div>
+<div class="px-4 mt-auto space-y-4 pt-4 border-t border-slate-100">
+<button class="w-full flex items-center justify-center gap-2 bg-danger/10 text-danger hover:bg-danger/20 font-bold py-3 rounded-lg transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">warning</span>
+                Emergency Stop
+            </button>
+<div class="flex justify-between px-2">
+<a class="text-slate-400 hover:text-slate-600 transition-colors flex flex-col items-center gap-1 text-xs" href="#">
+<span class="material-symbols-outlined text-lg">help</span>
+                    Help
+                </a>
+<a class="text-slate-400 hover:text-slate-600 transition-colors flex flex-col items-center gap-1 text-xs" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+                    Settings
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+<!-- Progress Wizard Header -->
+<header class="bg-surface border-b border-slate-200 py-6 px-8 z-10 shadow-sm flex-shrink-0">
+<div class="max-w-6xl mx-auto">
+<div class="flex items-center justify-between relative">
+<!-- Progress Line Background -->
+<div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-1 bg-slate-100 -z-10 rounded-full"></div>
+<!-- Active Progress Line -->
+<div class="absolute left-8 top-1/2 -translate-y-1/2 h-1 bg-success -z-10 rounded-full transition-all duration-500 w-[25%]"></div>
+<!-- Step 1: Completed -->
+<div class="flex flex-col items-center gap-2 bg-surface px-2">
+<div class="w-10 h-10 rounded-full bg-success text-white flex items-center justify-center shadow-md ring-4 ring-surface">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="text-sm font-semibold text-success whitespace-nowrap">Seleziona Macchina</span>
+</div>
+<!-- Step 2: Active -->
+<div class="flex flex-col items-center gap-2 bg-surface px-2">
+<div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg ring-4 ring-primary/20 scale-110 relative">
+<span class="font-headline font-bold text-lg">2</span>
+<div class="absolute -bottom-10 w-16 h-1 bg-primary rounded-t-lg"></div>
+</div>
+<span class="text-sm font-bold text-primary whitespace-nowrap mt-1">Seleziona ODL</span>
+</div>
+<!-- Step 3: Pending -->
+<div class="flex flex-col items-center gap-2 bg-surface px-2 opacity-60">
+<div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center border-2 border-slate-200">
+<span class="font-headline font-semibold">3</span>
+</div>
+<span class="text-sm font-medium text-slate-500 whitespace-nowrap">Avvia Lavoro</span>
+</div>
+<!-- Step 4: Pending -->
+<div class="flex flex-col items-center gap-2 bg-surface px-2 opacity-60">
+<div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center border-2 border-slate-200">
+<span class="font-headline font-semibold">4</span>
+</div>
+<span class="text-sm font-medium text-slate-500 whitespace-nowrap">Conferma Quantità</span>
+</div>
+<!-- Step 5: Pending -->
+<div class="flex flex-col items-center gap-2 bg-surface px-2 opacity-60">
+<div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center border-2 border-slate-200">
+<span class="font-headline font-semibold">5</span>
+</div>
+<span class="text-sm font-medium text-slate-500 whitespace-nowrap">Versamento</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<div class="max-w-6xl mx-auto space-y-8 pb-24">
+<!-- Info Banner -->
+<div class="bg-primary-light/10 border border-primary-light/20 rounded-xl p-6 flex items-start gap-4 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">assignment</span>
+</div>
+<div>
+<h2 class="text-2xl font-headline font-bold text-primary mb-1 tracking-tight">📋 Quale ordine di lavoro vuoi iniziare?</h2>
+<p class="text-slate-600">Seleziona uno degli ordini di lavoro (ODL) programmati per la macchina CNC-01 per continuare il processo produttivo.</p>
+</div>
+</div>
+<!-- ODL Cards Grid (Bento/Card Style) -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col group relative">
+<!-- Priority Indicator Strip -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-danger"></div>
+<div class="p-6 flex-1 ml-1.5 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md tracking-wider">ODL-2026-0847</span>
+<span class="bg-danger/10 text-danger text-xs font-bold px-2 py-1 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">priority_high</span> HIGH
+                                        </span>
+</div>
+<h3 class="text-xl font-headline font-bold text-slate-800 group-hover:text-primary transition-colors">Albero motore AT-450</h3>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-500 font-medium mb-1">Scadenza</p>
+<p class="font-bold text-danger">30/06</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-100">
+<div>
+<p class="text-xs text-slate-500 font-medium mb-1">Quantità Totale</p>
+<p class="text-lg font-bold text-slate-800">150 <span class="text-sm font-normal text-slate-500">pz</span></p>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium mb-1">Completati</p>
+<p class="text-lg font-bold text-success">87 <span class="text-sm font-normal text-slate-500">pz</span></p>
+</div>
+</div>
+<div class="mb-6 mt-auto">
+<div class="flex justify-between text-xs font-semibold mb-2">
+<span class="text-slate-600">Avanzamento</span>
+<span class="text-primary">58%</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-2.5 rounded-full" style="width: 58%"></div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-[#154360] text-white font-bold py-4 px-6 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98] shadow-md shadow-primary/20 h-14 text-lg">
+                                SELEZIONA
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col group relative">
+<!-- Priority Indicator Strip -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-danger"></div>
+<div class="p-6 flex-1 ml-1.5 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md tracking-wider">ODL-2026-0851</span>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded animate-pulse">NEW</span>
+<span class="bg-danger/10 text-danger text-xs font-bold px-2 py-1 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">priority_high</span> HIGH
+                                        </span>
+</div>
+<h3 class="text-xl font-headline font-bold text-slate-800 group-hover:text-primary transition-colors">Flangia riduttore FL-220</h3>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-500 font-medium mb-1">Scadenza</p>
+<p class="font-bold text-warning">01/07</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-100">
+<div>
+<p class="text-xs text-slate-500 font-medium mb-1">Quantità Totale</p>
+<p class="text-lg font-bold text-slate-800">200 <span class="text-sm font-normal text-slate-500">pz</span></p>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium mb-1">Completati</p>
+<p class="text-lg font-bold text-slate-400">0 <span class="text-sm font-normal text-slate-400">pz</span></p>
+</div>
+</div>
+<div class="mb-6 mt-auto">
+<div class="flex justify-between text-xs font-semibold mb-2">
+<span class="text-slate-600">Avanzamento</span>
+<span class="text-slate-400">0%</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+<div class="bg-slate-300 h-2.5 rounded-full" style="width: 0%"></div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-[#154360] text-white font-bold py-4 px-6 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98] shadow-md shadow-primary/20 h-14 text-lg">
+                                SELEZIONA
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col group relative">
+<!-- Priority Indicator Strip -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-success"></div>
+<div class="p-6 flex-1 ml-1.5 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md tracking-wider">ODL-2026-0860</span>
+<span class="bg-success/10 text-success text-xs font-bold px-2 py-1 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> LOW
+                                        </span>
+</div>
+<h3 class="text-xl font-headline font-bold text-slate-800 group-hover:text-primary transition-colors">Boccola guida BL-125</h3>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-500 font-medium mb-1">Scadenza</p>
+<p class="font-bold text-slate-600">15/07</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-100">
+<div>
+<p class="text-xs text-slate-500 font-medium mb-1">Quantità Totale</p>
+<p class="text-lg font-bold text-slate-800">500 <span class="text-sm font-normal text-slate-500">pz</span></p>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium mb-1">Completati</p>
+<p class="text-lg font-bold text-success">220 <span class="text-sm font-normal text-slate-500">pz</span></p>
+</div>
+</div>
+<div class="mb-6 mt-auto">
+<div class="flex justify-between text-xs font-semibold mb-2">
+<span class="text-slate-600">Avanzamento</span>
+<span class="text-primary">44%</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-2.5 rounded-full" style="width: 44%"></div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-[#154360] text-white font-bold py-4 px-6 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98] shadow-md shadow-primary/20 h-14 text-lg">
+                                SELEZIONA
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col group relative">
+<!-- Priority Indicator Strip -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-warning"></div>
+<div class="p-6 flex-1 ml-1.5 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md tracking-wider">ODL-2026-0855</span>
+<span class="bg-warning/10 text-warning text-xs font-bold px-2 py-1 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">remove</span> MEDIUM
+                                        </span>
+</div>
+<h3 class="text-xl font-headline font-bold text-slate-800 group-hover:text-primary transition-colors">Pignone dentato PN-340</h3>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-500 font-medium mb-1">Scadenza</p>
+<p class="font-bold text-slate-600">10/07</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-100">
+<div>
+<p class="text-xs text-slate-500 font-medium mb-1">Quantità Totale</p>
+<p class="text-lg font-bold text-slate-800">80 <span class="text-sm font-normal text-slate-500">pz</span></p>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium mb-1">Completati</p>
+<p class="text-lg font-bold text-slate-400">0 <span class="text-sm font-normal text-slate-400">pz</span></p>
+</div>
+</div>
+<div class="mb-6 mt-auto">
+<div class="flex justify-between text-xs font-semibold mb-2">
+<span class="text-slate-600">Avanzamento</span>
+<span class="text-slate-400">0%</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+<div class="bg-slate-300 h-2.5 rounded-full" style="width: 0%"></div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-[#154360] text-white font-bold py-4 px-6 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98] shadow-md shadow-primary/20 h-14 text-lg">
+                                SELEZIONA
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Navigation Bar -->
+<div class="absolute bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-md border-t border-slate-200 p-6 z-30 shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.1)]">
+<div class="max-w-6xl mx-auto flex justify-between items-center">
+<button class="flex items-center gap-2 px-8 h-14 rounded-lg border-2 border-slate-300 text-slate-600 font-bold hover:bg-slate-50 hover:border-slate-400 transition-all focus:ring-4 focus:ring-slate-100 outline-none text-lg">
+<span class="material-symbols-outlined">arrow_back</span>
+                    Indietro
+                </button>
+<button class="flex items-center gap-2 px-8 h-14 rounded-lg bg-slate-200 text-slate-400 font-bold cursor-not-allowed text-lg" disabled="">
+                    Avanti
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+    </style>
+</body></html>

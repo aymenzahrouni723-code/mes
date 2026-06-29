@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ordini di Lavoro - MES Premium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {},
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 font-body flex">
+<!-- Left Sidebar -->
+<aside class="h-screen w-64 left-0 top-0 fixed bg-white border-r border-slate-200 flex flex-col py-6 no-shadow z-20">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden">
+<img alt="Factory Logo" class="w-full h-full object-cover" data-alt="A highly detailed industrial logo icon representing a modern manufacturing plant, featuring clean geometric shapes and premium metallic textures in navy blue and silver, set against a pristine white background. The style is minimalist, corporate, and technologically advanced, conveying reliability and precision in a light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArqB1Z-yLBZeck5218qlUtTN3liIkrbFjPwx3oBiB1mxR1QjSBQg9eYVY6yGVuxs27tBxNauac1gmUv--CDqHdvczPraHIRlzq9jYkhdClWNGb45Kve-KSfRcAU6pYDAYbg5SAqhH2EztnQ6IGpnt5LZ4RaGZVGWuiXiAH-jT0e6LZXEfsIcDClVl32MZqNegu8pJ1vV6IP4D9VtDeXiRdFj8f4oa8eaXH_794yY2NWcPhWvBgQ7gGU44k_nXAwIcTyO6O0VvI8Vc"/>
+</div>
+<div>
+<h2 class="text-[#1B4F72] font-headline font-bold text-lg leading-tight">Plant 01</h2>
+<p class="text-slate-500 font-body text-xs">Main Assembly Line</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-all duration-200 font-body text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">factory</span>
+                Operations
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-all duration-200 font-body text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+                Machine Status
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-slate-100 text-[#1B4F72] font-bold border-r-4 border-[#1B4F72] transition-all duration-200 font-body text-sm" href="#">
+<span class="material-symbols-outlined text-[20px] font-variation-settings: 'FILL' 1;">assignment</span>
+                Work Orders
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-all duration-200 font-body text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">leaderboard</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-all duration-200 font-body text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+                Reports
+            </a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- Top Nav / Breadcrumbs -->
+<header class="bg-white border-b border-slate-200 h-16 flex items-center px-8 justify-between z-10 sticky top-0">
+<div class="flex items-center text-sm font-body font-medium text-slate-500">
+<a class="hover:text-[#1B4F72] transition-colors" href="#">Macchina</a>
+<span class="material-symbols-outlined mx-2 text-[18px]">chevron_right</span>
+<span class="text-[#1B4F72]">CNC-01</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-[#1B4F72] hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-[#1B4F72] hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden ml-2">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional portrait of an industrial manager wearing a crisp white shirt and a navy blue safety helmet, standing in a brightly lit, clean modern factory environment. The lighting is soft and natural, emphasizing a premium, trustworthy corporate identity suitable for a high-end software platform avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpBza1PtgpaWoY1_2K6pmA4bgUUP64DO0ILDhQQidM8VSpC_1dD0Y-4p9Jvbo8GuTo7XeVHbqhbuKMJwYn6ifxT_W-4NNG28yTZ1wvvzwNTJUUtEAC1tMMbaDIAKdeOiscjrW1V_ExFbaqmrAJiMCFi9l5C4z_A3K5m2r11CEyRY1hhSwAliOdZckSNxUmcTPgZ2LFD7DOJ0N-2PPGB-jmRF7nJTtyGoERGGlV-Bh7wnlCXZ300vuV-1Cz-1DsJx5pgFbKeue5IpA"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 p-8">
+<!-- Header Section -->
+<div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h1 class="text-3xl font-headline font-bold text-slate-900 tracking-tight">CNC-01 - Centro di Lavoro CNC</h1>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+                            Attiva
+                        </span>
+</div>
+<p class="text-slate-500 font-body text-sm">Gestione ordini di lavoro assegnati al centro di lavoro corrente.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg font-body text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filtra
+                    </button>
+<button class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg font-body text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                        Ordina
+                    </button>
+<button class="bg-[#1B4F72] text-white px-4 py-2 rounded-lg font-body text-sm font-medium hover:bg-[#154360] transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Nuovo Ordine
+                    </button>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body text-sm">
+<thead class="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs uppercase font-semibold">
+<tr>
+<th class="px-6 py-4 whitespace-nowrap">Priorità</th>
+<th class="px-6 py-4 whitespace-nowrap">N° Ordine</th>
+<th class="px-6 py-4 whitespace-nowrap">Articolo</th>
+<th class="px-6 py-4 whitespace-nowrap">Descrizione</th>
+<th class="px-6 py-4 whitespace-nowrap text-right">Qtà Richiesta</th>
+<th class="px-6 py-4 whitespace-nowrap text-right">Qtà Prodotta</th>
+<th class="px-6 py-4 whitespace-nowrap">Fase</th>
+<th class="px-6 py-4 whitespace-nowrap">Scadenza</th>
+<th class="px-6 py-4 whitespace-nowrap">Stato</th>
+<th class="px-6 py-4 whitespace-nowrap text-right">Azioni</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-700">
+<!-- Row 1 (In Corso) -->
+<tr class="hover:bg-slate-50/50 transition-colors bg-blue-50/30">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-600" title="Alta">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap font-medium text-slate-900">WO-2024-001</td>
+<td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded inline-block mt-3">ART-8821</td>
+<td class="px-6 py-4 whitespace-nowrap">Albero motore</td>
+<td class="px-6 py-4 whitespace-nowrap text-right font-medium">500</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-2">
+<span class="font-medium text-[#1B4F72]">120</span>
+<div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+<div class="bg-[#1B4F72] h-full rounded-full" style="width: 24%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">Fresatura</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">24 Ott 2024</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-blue-100 text-blue-800">
+                                        In corso
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-[#1B4F72] font-medium hover:text-[#154360] transition-colors border border-[#1B4F72] rounded px-3 py-1 text-xs">Pausa</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-orange-100 text-orange-600" title="Media">
+<span class="material-symbols-outlined text-[16px]">drag_handle</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap font-medium text-slate-900">WO-2024-002</td>
+<td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded inline-block mt-3">ART-3490</td>
+<td class="px-6 py-4 whitespace-nowrap">Flangia di collegamento</td>
+<td class="px-6 py-4 whitespace-nowrap text-right font-medium">1200</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-slate-400">0</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">Tornitura</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">25 Ott 2024</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-600">
+                                        In attesa
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="bg-[#1B4F72] text-white font-medium hover:bg-[#154360] transition-colors rounded px-3 py-1 text-xs">Inizia Lavoro</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-600" title="Alta">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap font-medium text-slate-900">WO-2024-003</td>
+<td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded inline-block mt-3">ART-1120</td>
+<td class="px-6 py-4 whitespace-nowrap">Cuscinetto a sfera</td>
+<td class="px-6 py-4 whitespace-nowrap text-right font-medium">350</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-slate-400">0</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">Fresatura</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">25 Ott 2024</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-600">
+                                        In attesa
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="bg-[#1B4F72] text-white font-medium hover:bg-[#154360] transition-colors rounded px-3 py-1 text-xs">Inizia Lavoro</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-600" title="Bassa">
+<span class="material-symbols-outlined text-[16px]">south</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap font-medium text-slate-900">WO-2024-004</td>
+<td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded inline-block mt-3">ART-5561</td>
+<td class="px-6 py-4 whitespace-nowrap">Perno di rotazione</td>
+<td class="px-6 py-4 whitespace-nowrap text-right font-medium">800</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-slate-400">0</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">Foratura</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">26 Ott 2024</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-600">
+                                        In attesa
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="bg-[#1B4F72] text-white font-medium hover:bg-[#154360] transition-colors rounded px-3 py-1 text-xs">Inizia Lavoro</button>
+</td>
+</tr>
+<!-- Row 5 (Completed) -->
+<tr class="hover:bg-slate-50 transition-colors bg-slate-50/50">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-orange-100 text-orange-600" title="Media">
+<span class="material-symbols-outlined text-[16px]">drag_handle</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap font-medium text-slate-500 line-through">WO-2024-000</td>
+<td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-slate-400 bg-slate-100 px-2 py-1 rounded inline-block mt-3">ART-9002</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">Supporto base</td>
+<td class="px-6 py-4 whitespace-nowrap text-right font-medium text-slate-500">250</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="font-medium text-emerald-600">250</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-400">Fresatura</td>
+<td class="px-6 py-4 whitespace-nowrap text-slate-400">23 Ott 2024</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800">
+                                        Completato
+                                    </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-slate-400 hover:text-slate-600 transition-colors p-1" title="Visualizza Dettagli">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-white px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+<div class="text-sm text-slate-500">
+                        Visualizzazione <span class="font-medium text-slate-900">1</span> - <span class="font-medium text-slate-900">5</span> di <span class="font-medium text-slate-900">42</span> risultati
+                    </div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded border border-slate-300 text-slate-400 cursor-not-allowed bg-slate-50" disabled="">Precedente</button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded bg-[#1B4F72] text-white font-medium text-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-100 text-slate-600 font-medium text-sm transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-100 text-slate-600 font-medium text-sm transition-colors">3</button>
+<span class="text-slate-400 px-1">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-100 text-slate-600 font-medium text-sm transition-colors">9</button>
+</div>
+<button class="px-3 py-1 rounded border border-slate-300 text-slate-600 hover:bg-slate-50 transition-colors">Successivo</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

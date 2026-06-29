@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="light" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tracking - MES Premium</title>
+<!-- Tailwind Config from Design System -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {},
+              "borderRadius": {
+                      "DEFAULT": "0.5rem",
+                      "lg": "1rem",
+                      "xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "body": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+    </script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .font-mono {
+            font-family: 'Space Mono', monospace;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-body min-h-screen flex selection:bg-teal-100 selection:text-teal-900">
+<!-- TopNavBar (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center px-8 h-16 w-full bg-white border-b border-slate-200 shadow-sm fixed top-0 z-50">
+<div class="text-xl font-headline font-bold text-[#1B4F72]">MES Premium</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#1B4F72] text-2xl">notifications</span>
+<span class="material-symbols-outlined text-[#1B4F72] text-2xl">settings</span>
+</div>
+</header>
+<!-- SideNavBar (Web Only) -->
+<nav class="hidden md:flex flex-col py-6 bg-white border-r border-slate-200 h-screen w-64 left-0 top-0 fixed z-40">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-[#1B4F72]">
+<span class="material-symbols-outlined">factory</span>
+</div>
+<div>
+<h1 class="text-lg font-headline font-bold text-[#1B4F72]">Plant 01</h1>
+<p class="font-body text-sm text-slate-500">Main Assembly Line</p>
+</div>
+</div>
+<!-- Links -->
+<div class="flex-1 flex flex-col gap-2 px-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">factory</span>
+<span class="font-body text-sm">Operations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+<span class="font-body text-sm">Machine Status</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body text-sm">Work Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-slate-100 text-[#1B4F72] font-bold border-r-4 border-[#1B4F72] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-body text-sm">Tracking</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-body text-sm">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body text-sm">Reports</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 mt-16 md:mt-0 p-6 md:p-10 max-w-[1600px] mx-auto flex flex-col min-h-screen">
+<!-- Header Section -->
+<div class="mb-8">
+<h2 class="text-3xl font-display font-bold text-[#1B4F72] mb-2">Tracking Lavorazione</h2>
+<p class="text-slate-500 font-body">Monitoraggio in tempo reale della postazione CNC-01</p>
+</div>
+<!-- Main Layout Split -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 flex-1">
+<!-- Left Side (60%) -->
+<div class="lg:col-span-7 flex flex-col gap-8">
+<!-- Status & Timer Card -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 p-8 flex-1 flex flex-col justify-center items-center relative overflow-hidden">
+<!-- Decorative background glow -->
+<div class="absolute inset-0 bg-gradient-to-br from-teal-50/50 to-transparent pointer-events-none"></div>
+<!-- Status Banner -->
+<div class="flex items-center gap-3 px-6 py-3 rounded-full bg-slate-50 border border-slate-100 mb-10 z-10">
+<div class="w-3 h-3 rounded-full bg-[#17A589] animate-pulse"></div>
+<span class="font-body font-semibold text-slate-700 tracking-wide">Lavoro in corso...</span>
+</div>
+<!-- Huge Timer -->
+<div class="text-7xl md:text-[100px] font-mono text-[#1B4F72] tracking-tighter mb-12 z-10 leading-none" style="text-shadow: 0 4px 20px rgba(27, 79, 114, 0.1);">
+                        01:23:45
+                    </div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-4 w-full max-w-lg z-10">
+<button class="flex-1 flex items-center justify-center gap-3 bg-[#17A589] hover:bg-teal-600 text-white font-headline font-bold text-lg rounded-xl h-16 shadow-lg shadow-teal-500/30 transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            INIZIO LAVORO
+                        </button>
+<button class="flex-1 flex items-center justify-center gap-3 bg-red-500 hover:bg-red-600 text-white font-headline font-bold text-lg rounded-xl h-16 shadow-lg shadow-red-500/30 transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">stop</span>
+                            FINE LAVORO
+                        </button>
+</div>
+</div>
+<!-- Progress Section -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+<div class="flex justify-between items-end mb-4">
+<div>
+<h3 class="font-headline font-bold text-lg text-slate-800">Progresso Produzione</h3>
+<p class="text-sm text-slate-500 font-body">Lotto in lavorazione</p>
+</div>
+<div class="text-3xl font-display font-bold text-[#17A589]">58%</div>
+</div>
+<div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden relative shadow-inner">
+<div class="absolute top-0 left-0 h-full bg-gradient-to-r from-[#17A589] to-teal-400 rounded-full transition-all duration-1000 ease-out" style="width: 58%;">
+<div class="w-full h-full opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iMiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==')]"></div>
+</div>
+</div>
+<div class="flex justify-between mt-3 text-sm font-medium text-slate-500">
+<span>87 Pz Prodotti</span>
+<span>150 Pz Richiesti</span>
+</div>
+</div>
+</div>
+<!-- Right Side (40%) -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Order Details Card -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden relative">
+<!-- Top accent border -->
+<div class="h-1 w-full bg-[#1B4F72]"></div>
+<div class="p-6">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-[#1B4F72] bg-blue-50 p-2 rounded-lg">assignment</span>
+<h3 class="font-headline font-bold text-xl text-slate-800">Dettagli Ordine</h3>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-3 border-b border-slate-50">
+<span class="text-slate-500 text-sm">N° Ordine</span>
+<span class="font-mono font-bold text-[#1B4F72]">ODL-2026-0847</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-slate-50">
+<span class="text-slate-500 text-sm">Articolo</span>
+<span class="font-semibold text-slate-800">Albero motore AT-450</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-slate-50">
+<span class="text-slate-500 text-sm">Macchinario</span>
+<span class="font-semibold text-slate-800 bg-slate-100 px-2 py-1 rounded text-xs">CNC-01</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-slate-50">
+<span class="text-slate-500 text-sm">Fase</span>
+<span class="font-semibold text-slate-800">Tornitura</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-slate-50">
+<span class="text-slate-500 text-sm">Tempo Stimato</span>
+<span class="font-mono text-slate-600">02:00:00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Timeline -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex-1">
+<h3 class="font-headline font-bold text-lg text-slate-800 mb-6">Log di Lavoro Recenti</h3>
+<div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200">
+<!-- Log Entry 1 -->
+<div class="relative">
+<div class="absolute -left-7 top-1 w-3 h-3 rounded-full bg-[#17A589] border-2 border-white shadow-sm z-10"></div>
+<p class="text-sm font-semibold text-slate-800">Ripresa lavoro</p>
+<p class="text-xs text-slate-500 font-mono mt-1">14:45:00 - Operatore: M. Rossi</p>
+</div>
+<!-- Log Entry 2 -->
+<div class="relative">
+<div class="absolute -left-7 top-1 w-3 h-3 rounded-full bg-amber-400 border-2 border-white shadow-sm z-10"></div>
+<p class="text-sm font-semibold text-slate-800">Pausa tecnica</p>
+<p class="text-xs text-slate-500 font-mono mt-1">14:30:00 - Manutenzione ordinaria</p>
+</div>
+<!-- Log Entry 3 -->
+<div class="relative">
+<div class="absolute -left-7 top-1 w-3 h-3 rounded-full bg-[#1B4F72] border-2 border-white shadow-sm z-10"></div>
+<p class="text-sm font-semibold text-slate-800">Inizio sessione</p>
+<p class="text-xs text-slate-500 font-mono mt-1">13:00:00 - Setup macchina completato</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Guidance Banner -->
+<div class="mt-8 bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-center gap-4 shadow-sm">
+<div class="bg-white p-2 rounded-lg text-[#1B4F72] shadow-sm">
+<span class="material-symbols-outlined">info</span>
+</div>
+<p class="font-body text-slate-700">
+<span class="font-bold text-[#1B4F72]">Promemoria:</span> Premere <strong class="text-red-600">FINE LAVORO</strong> quando la lavorazione è terminata per confermare tempi e quantità.
+            </p>
+</div>
+</main>
+</body></html>

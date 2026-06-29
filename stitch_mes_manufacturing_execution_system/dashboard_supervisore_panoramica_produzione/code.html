@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html class="light" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Supervisor Dashboard - MES Premium</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1B4F72',
+                            light: '#2874A6',
+                            dark: '#154360'
+                        },
+                        success: {
+                            DEFAULT: '#17A589',
+                            light: '#48C9B0'
+                        },
+                        warning: {
+                            DEFAULT: '#F1C40F',
+                            light: '#F4D03F'
+                        },
+                        danger: {
+                            DEFAULT: '#E74C3C',
+                            light: '#EC7063'
+                        },
+                        surface: {
+                            DEFAULT: '#F8F9F9',
+                            dark: '#E5E7E9'
+                        }
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        lg: "1rem",
+                        xl: "1.5rem",
+                        full: "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Inter", "sans-serif"],
+                        display: ["Inter", "sans-serif"],
+                        body: ["Plus Jakarta Sans", "sans-serif"],
+                        label: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8F9F9;
+        }
+        /* Custom scrollbar for subtle look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="font-body text-slate-800 antialiased h-screen overflow-hidden flex bg-surface">
+<!-- SideNavBar -->
+<nav class="fixed h-screen left-0 w-64 bg-[#1B4F72] dark:bg-slate-950 shadow-2xl flex flex-col h-full py-6 z-20">
+<!-- Brand Header -->
+<div class="px-6 mb-8 flex items-center space-x-3">
+<img alt="MES Premium Logo" class="w-8 h-8 rounded-lg bg-white p-1" src="https://lh3.googleusercontent.com/aida/AP1WRLuLs3uOSCaqs8Tauu5JaEwU6A3BlET0-c62nvchVE5hFn54wvEFXr0e7fbJN9qZdnxnu-Y3ZfYia7sRXoqHiK8EZnCOe-pjZhCIQNKWUZ9sOzLEiJ0lKZxO3IeAoBrPCt8nrqzt8cR3VaUcHTuK41rdhdkjYxoWUU6Juh9Avnve9x44KcDImmnF3yq0t67SUMzMOt7fvF-Jl7WACotclvLa5ULJyGDyq-6bWrhrZxRNxj-gW8ySXE4VROI"/>
+<div>
+<h1 class="text-white font-headline font-bold text-lg leading-tight">Plant Alpha</h1>
+<p class="text-slate-300 font-body text-xs font-medium">Supervisor Console</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 overflow-y-auto space-y-1">
+<!-- Active Tab (Dashboard mapping to Analytics/Home logic) -->
+<a class="bg-[#17A589] text-white rounded-lg mx-2 mb-1 flex items-center px-4 py-3 active:scale-95 transform transition-transform group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body text-sm font-medium">Dashboard</span>
+</a>
+<!-- Inactive Tabs from JSON mapping -->
+<a class="text-slate-300 hover:text-white hover:bg-white/10 rounded-lg mx-2 mb-1 flex items-center px-4 py-3 hover:bg-white/10 transition-all duration-200 active:scale-95 transform transition-transform group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">precision_manufacturing</span>
+<span class="font-body text-sm font-medium">Operations</span>
+</a>
+<a class="text-slate-300 hover:text-white hover:bg-white/10 rounded-lg mx-2 mb-1 flex items-center px-4 py-3 hover:bg-white/10 transition-all duration-200 active:scale-95 transform transition-transform group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">settings_remote</span>
+<span class="font-body text-sm font-medium">Machine Status</span>
+</a>
+<a class="text-slate-300 hover:text-white hover:bg-white/10 rounded-lg mx-2 mb-1 flex items-center px-4 py-3 hover:bg-white/10 transition-all duration-200 active:scale-95 transform transition-transform group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">assignment</span>
+<span class="font-body text-sm font-medium">Work Orders</span>
+</a>
+<a class="text-slate-300 hover:text-white hover:bg-white/10 rounded-lg mx-2 mb-1 flex items-center px-4 py-3 hover:bg-white/10 transition-all duration-200 active:scale-95 transform transition-transform group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">leaderboard</span>
+<span class="font-body text-sm font-medium">Analytics</span>
+</a>
+<a class="text-slate-300 hover:text-white hover:bg-white/10 rounded-lg mx-2 mb-1 flex items-center px-4 py-3 hover:bg-white/10 transition-all duration-200 active:scale-95 transform transition-transform group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">description</span>
+<span class="font-body text-sm font-medium">Reports</span>
+</a>
+</div>
+<!-- Footer Actions -->
+<div class="px-4 mt-auto pt-6 space-y-2 border-t border-white/10 mx-2">
+<!-- CTA Button -->
+<button class="w-full bg-danger hover:bg-danger-light text-white rounded-lg py-3 px-4 font-body text-sm font-bold flex items-center justify-center transition-colors shadow-md">
+<span class="material-symbols-outlined mr-2 text-[18px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+                Emergency Stop
+            </button>
+<!-- Footer Tabs -->
+<a class="text-slate-300 hover:text-white hover:bg-white/10 rounded-lg flex items-center px-4 py-2 hover:bg-white/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">contact_support</span>
+<span class="font-body text-sm font-medium">Support</span>
+</a>
+<a class="text-slate-300 hover:text-white hover:bg-white/10 rounded-lg flex items-center px-4 py-2 hover:bg-white/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">logout</span>
+<span class="font-body text-sm font-medium">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Workspace -->
+<div class="ml-64 flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-6 w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm z-10 shrink-0">
+<!-- Left: Brand / Title -->
+<div class="flex items-center space-x-4">
+<h2 class="text-xl font-headline font-black text-[#1B4F72]">MES Premium</h2>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<h3 class="font-headline font-semibold text-slate-800 text-lg">Dashboard Supervisore</h3>
+</div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center space-x-6">
+<!-- Secondary Info -->
+<div class="hidden md:flex items-center text-sm font-medium text-slate-500 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200">
+<span class="material-symbols-outlined text-[16px] mr-1.5">schedule</span>
+                    Shift A: 06:00 - 14:00
+                </div>
+<!-- Icon Actions -->
+<div class="flex items-center space-x-2 text-slate-500">
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer active:opacity-80 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-danger rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<!-- Profile -->
+<div class="flex items-center pl-4 border-l border-slate-200 cursor-pointer">
+<img alt="Supervisor Profile" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm ring-1 ring-slate-200" data-alt="A professional headshot of a middle-aged male factory supervisor in a light blue industrial shirt and safety glasses. The lighting is bright and clean, typical of a modern high-tech manufacturing plant. The background is softly blurred showing bright white and subtle blue-gray tones of the factory floor, fitting the premium light mode aesthetic. Sharp focus on the face." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRIO9s5miUI_R57RHOGYrvRGkb_7S4JlfGPzhzdTlN7sY3thCQ1vkVEDBCAJvLMRQ88dYksO3mBEPht7CFxzXvux0b3HRbDs40_ahCn9yF2Pi75MGmexw3dGHwfOCudenUnm2JEwMZd8xraUdwVeNoPcS9ighy0UQvG1nuXxBrTGZqGcCOTeWWXovDvCMcSEMoqYbzmWS6sE3Puaksj0kFCjv8slviyUo1lOhyN3ZVEqBWMLkoIjvMfqfRHBRHPZxhuoiXcoR_lWY"/>
+<div class="ml-3 hidden lg:block">
+<p class="text-sm font-bold text-[#1B4F72] leading-tight">Marco V.</p>
+<p class="text-xs text-slate-500">Supervisore Turno</p>
+</div>
+<span class="material-symbols-outlined ml-2 text-slate-400">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<main class="flex-1 overflow-y-auto p-6 lg:p-8">
+<div class="max-w-7xl mx-auto space-y-6">
+<!-- TOP: 4 KPI Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- KPI 1: Macchine Attive -->
+<div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200/60 relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-sm font-medium text-slate-500 font-label">Macchine Attive</p>
+<h4 class="text-3xl font-headline font-bold text-[#1B4F72] mt-1">8<span class="text-lg text-slate-400 font-medium">/12</span></h4>
+</div>
+<div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary-light">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+</div>
+</div>
+<div class="flex items-center text-sm">
+<div class="w-full bg-slate-100 rounded-full h-2 mt-2">
+<div class="bg-primary-light h-2 rounded-full" style="width: 66%"></div>
+</div>
+</div>
+</div>
+<!-- KPI 2: OEE Giornaliero -->
+<div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200/60 relative overflow-hidden hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-sm font-medium text-slate-500 font-label">OEE Giornaliero</p>
+<h4 class="text-3xl font-headline font-bold text-[#1B4F72] mt-1">78.5%</h4>
+</div>
+<div class="w-12 h-12 rounded-full bg-success/10 flex items-center justify-center text-success">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+</div>
+<div class="flex items-center text-sm text-success font-medium">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+<span>+2.4% vs ieri</span>
+</div>
+</div>
+<!-- KPI 3: Pezzi Prodotti Oggi -->
+<div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200/60 relative overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-medium text-slate-500 font-label">Pezzi Prodotti Oggi</p>
+<h4 class="text-3xl font-headline font-bold text-[#1B4F72] mt-1">1,247</h4>
+</div>
+<div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary-light">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+</div>
+<!-- Mini Sparkline (CSS generated) -->
+<div class="mt-4 flex items-end h-8 gap-1 opacity-80">
+<div class="w-full bg-primary-light/20 rounded-t-sm h-[30%] hover:bg-primary-light/40 transition-colors"></div>
+<div class="w-full bg-primary-light/20 rounded-t-sm h-[50%] hover:bg-primary-light/40 transition-colors"></div>
+<div class="w-full bg-primary-light/20 rounded-t-sm h-[40%] hover:bg-primary-light/40 transition-colors"></div>
+<div class="w-full bg-primary-light/40 rounded-t-sm h-[70%] hover:bg-primary-light/60 transition-colors"></div>
+<div class="w-full bg-primary-light/40 rounded-t-sm h-[60%] hover:bg-primary-light/60 transition-colors"></div>
+<div class="w-full bg-primary-light/60 rounded-t-sm h-[90%] hover:bg-primary-light/80 transition-colors"></div>
+<div class="w-full bg-primary-light rounded-t-sm h-[100%] shadow-[0_0_10px_rgba(40,116,166,0.3)]"></div>
+</div>
+</div>
+<!-- KPI 4: Tasso Scarti -->
+<div class="bg-white rounded-xl p-5 shadow-sm border border-danger/20 relative overflow-hidden hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-sm font-medium text-slate-500 font-label">Tasso Scarti</p>
+<div class="flex items-end gap-2 mt-1">
+<h4 class="text-3xl font-headline font-bold text-slate-800">2.3%</h4>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-danger/10 text-danger mb-1 border border-danger/20">
+                                        Sopra soglia 2.0%
+                                    </span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-full bg-danger/10 flex items-center justify-center text-danger">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">delete_forever</span>
+</div>
+</div>
+<div class="flex items-center text-sm text-danger font-medium mt-1">
+<span class="material-symbols-outlined text-[16px] mr-1">warning</span>
+<span>Azione richiesta</span>
+</div>
+</div>
+</div>
+<!-- MIDDLE: 60/40 Split -->
+<div class="grid grid-cols-1 xl:grid-cols-5 gap-6">
+<!-- LEFT (60% / 3 columns): Stato Macchine -->
+<div class="xl:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200/60 flex flex-col h-[500px]">
+<div class="p-5 border-b border-slate-100 flex justify-between items-center bg-white rounded-t-xl z-10 sticky top-0">
+<div>
+<h3 class="text-lg font-headline font-bold text-[#1B4F72]">Stato Macchine in Tempo Reale</h3>
+<p class="text-xs text-slate-500 font-medium">Aggiornato 10 sec fa</p>
+</div>
+<div class="flex gap-2">
+<button class="p-1.5 text-slate-400 hover:text-[#1B4F72] hover:bg-slate-50 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">filter_list</span></button>
+<button class="p-1.5 text-slate-400 hover:text-[#1B4F72] hover:bg-slate-50 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">zoom_in_map</span></button>
+</div>
+</div>
+<div class="p-5 overflow-y-auto flex-1 bg-slate-50/50">
+<!-- Bento Grid for Machines -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-max">
+<!-- Green (Working) 1 -->
+<div class="bg-white p-4 rounded-lg border-l-4 border-l-success shadow-sm border-y border-r border-slate-200 hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="font-headline font-bold text-slate-800">CNC-01</span>
+<span class="flex h-2.5 w-2.5 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-success"></span>
+</span>
+</div>
+<div class="space-y-1.5 mb-3">
+<div class="flex items-center text-xs text-slate-600"><span class="material-symbols-outlined text-[14px] mr-1.5 text-slate-400">person</span>Mario Rossi</div>
+<div class="flex items-center text-xs text-slate-600 font-medium"><span class="material-symbols-outlined text-[14px] mr-1.5 text-slate-400">receipt_long</span>ODL-2024-001</div>
+<div class="flex items-center text-xs text-slate-500"><span class="material-symbols-outlined text-[14px] mr-1.5 text-slate-400">timer</span>2h 15m</div>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5">
+<div class="bg-success h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<!-- Green (Working) 2 -->
+<div class="bg-white p-4 rounded-lg border-l-4 border-l-success shadow-sm border-y border-r border-slate-200 hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="font-headline font-bold text-slate-800">TORN-03</span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-success"></span>
+</div>
+<div class="space-y-1.5 mb-3">
+<div class="flex items-center text-xs text-slate-600"><span class="material-symbols-outlined text-[14px] mr-1.5 text-slate-400">person</span>L. Bianchi</div>
+<div class="flex items-center text-xs text-slate-600 font-medium"><span class="material-symbols-outlined text-[14px] mr-1.5 text-slate-400">receipt_long</span>ODL-2024-012</div>
+<div class="flex items-center text-xs text-slate-500"><span class="material-symbols-outlined text-[14px] mr-1.5 text-slate-400">timer</span>4h 05m</div>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5">
+<div class="bg-success h-1.5 rounded-full" style="width: 80%"></div>
+</div>
+</div>
+<!-- Yellow (Idle) 1 -->
+<div class="bg-white p-4 rounded-lg border-l-4 border-l-warning shadow-sm border-y border-r border-slate-200 bg-warning/5 hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="font-headline font-bold text-slate-800">FRES-01</span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-warning"></span>
+</div>
+<div class="space-y-1.5 mb-3">
+<div class="flex items-center text-xs text-slate-600"><span class="material-symbols-outlined text-[14px] mr-1.5 text-warning">build</span>Setup Camma</div>
+<div class="flex items-center text-xs text-slate-600 font-medium"><span class="material-symbols-outlined text-[14px] mr-1.5 text-slate-400">receipt_long</span>ODL-2024-045</div>
+<div class="flex items-center text-xs text-slate-500"><span class="material-symbols-outlined text-[14px] mr-1.5 text-slate-400">timer</span>15m fermo</div>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5">
+<div class="bg-warning h-1.5 rounded-full" style="width: 10%"></div>
+</div>
+</div>
+<!-- Red (Breakdown) 1 -->
+<div class="bg-white p-4 rounded-lg border-l-4 border-l-danger shadow-sm border-y border-r border-danger/20 bg-danger/5 hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="font-headline font-bold text-danger">CNC-03</span>
+<span class="flex h-2.5 w-2.5 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-danger opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-danger"></span>
+</span>
+</div>
+<div class="space-y-1.5 mb-3">
+<div class="flex items-center text-xs text-danger font-medium"><span class="material-symbols-outlined text-[14px] mr-1.5">error</span>Errore mandrino</div>
+<div class="flex items-center text-xs text-slate-600 font-medium opacity-50"><span class="material-symbols-outlined text-[14px] mr-1.5">receipt_long</span>Sospeso</div>
+<div class="flex items-center text-xs text-danger"><span class="material-symbols-outlined text-[14px] mr-1.5">timer</span>45m fermo</div>
+</div>
+<div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+<div class="bg-danger h-1.5 rounded-full w-full opacity-50" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,.5) 5px, rgba(255,255,255,.5) 10px);"></div>
+</div>
+</div>
+<!-- Green (Working) 3-6 (Condensed for visual density) -->
+<div class="bg-white p-3 rounded-lg border-l-2 border-l-success shadow-sm border-y border-r border-slate-200 opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="flex justify-between items-center mb-1"><span class="font-headline font-bold text-sm text-slate-700">TORN-01</span><div class="w-2 h-2 rounded-full bg-success"></div></div>
+<div class="text-[10px] text-slate-500 mb-2 truncate">ODL-024 • 1h 10m</div>
+<div class="w-full bg-slate-100 rounded-full h-1"><div class="bg-success h-1 rounded-full w-[30%]"></div></div>
+</div>
+<div class="bg-white p-3 rounded-lg border-l-2 border-l-success shadow-sm border-y border-r border-slate-200 opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="flex justify-between items-center mb-1"><span class="font-headline font-bold text-sm text-slate-700">TORN-02</span><div class="w-2 h-2 rounded-full bg-success"></div></div>
+<div class="text-[10px] text-slate-500 mb-2 truncate">ODL-025 • 3h 40m</div>
+<div class="w-full bg-slate-100 rounded-full h-1"><div class="bg-success h-1 rounded-full w-[85%]"></div></div>
+</div>
+<!-- Yellow (Idle) 2 -->
+<div class="bg-white p-3 rounded-lg border-l-2 border-l-warning shadow-sm border-y border-r border-slate-200 opacity-90 cursor-pointer">
+<div class="flex justify-between items-center mb-1"><span class="font-headline font-bold text-sm text-slate-700">FRES-02</span><div class="w-2 h-2 rounded-full bg-warning"></div></div>
+<div class="text-[10px] text-warning font-medium mb-2 truncate">Attesa materiale • 10m</div>
+<div class="w-full bg-slate-100 rounded-full h-1"><div class="bg-warning h-1 rounded-full w-[50%]"></div></div>
+</div>
+<!-- Green (Working) -->
+<div class="bg-white p-3 rounded-lg border-l-2 border-l-success shadow-sm border-y border-r border-slate-200 opacity-80 cursor-pointer">
+<div class="flex justify-between items-center mb-1"><span class="font-headline font-bold text-sm text-slate-700">CNC-02</span><div class="w-2 h-2 rounded-full bg-success"></div></div>
+<div class="text-[10px] text-slate-500 mb-2 truncate">ODL-033 • 0h 40m</div>
+<div class="w-full bg-slate-100 rounded-full h-1"><div class="bg-success h-1 rounded-full w-[15%]"></div></div>
+</div>
+<div class="bg-white p-3 rounded-lg border-l-2 border-l-success shadow-sm border-y border-r border-slate-200 opacity-80 cursor-pointer">
+<div class="flex justify-between items-center mb-1"><span class="font-headline font-bold text-sm text-slate-700">PRESS-01</span><div class="w-2 h-2 rounded-full bg-success"></div></div>
+<div class="text-[10px] text-slate-500 mb-2 truncate">ODL-040 • 6h 10m</div>
+<div class="w-full bg-slate-100 rounded-full h-1"><div class="bg-success h-1 rounded-full w-[95%]"></div></div>
+</div>
+<!-- Gray (Offline) 1-3 -->
+<div class="bg-slate-50 p-3 rounded-lg border border-slate-200 border-dashed opacity-60">
+<div class="flex justify-between items-center mb-1"><span class="font-headline font-bold text-sm text-slate-500">LASER-01</span><div class="w-2 h-2 rounded-full border border-slate-400"></div></div>
+<div class="text-[10px] text-slate-400 mb-2">Spenta</div>
+</div>
+<div class="bg-slate-50 p-3 rounded-lg border border-slate-200 border-dashed opacity-60">
+<div class="flex justify-between items-center mb-1"><span class="font-headline font-bold text-sm text-slate-500">LASER-02</span><div class="w-2 h-2 rounded-full border border-slate-400"></div></div>
+<div class="text-[10px] text-slate-400 mb-2">Spenta</div>
+</div>
+<div class="bg-slate-50 p-3 rounded-lg border border-slate-200 border-dashed opacity-60">
+<div class="flex justify-between items-center mb-1"><span class="font-headline font-bold text-sm text-slate-500">PIEG-01</span><div class="w-2 h-2 rounded-full border border-slate-400"></div></div>
+<div class="text-[10px] text-slate-400 mb-2">Manutenzione Prog.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT (40% / 2 columns): Allarmi e Notifiche -->
+<div class="xl:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200/60 flex flex-col h-[500px]">
+<div class="p-5 border-b border-slate-100 flex justify-between items-center sticky top-0 bg-white rounded-t-xl z-10">
+<h3 class="text-lg font-headline font-bold text-[#1B4F72] flex items-center">
+                                Allarmi e Notifiche
+                                <span class="ml-2 bg-danger/10 text-danger text-xs px-2 py-0.5 rounded-full font-bold">3 Nuovi</span>
+</h3>
+<button class="text-xs font-medium text-[#1B4F72] hover:underline">Vedi Tutti</button>
+</div>
+<div class="flex-1 overflow-y-auto p-2">
+<ul class="space-y-1">
+<!-- Alarm Item 1 (Critical) -->
+<li>
+<a class="block p-3 rounded-lg hover:bg-slate-50 transition-colors border-l-2 border-transparent hover:border-danger group" href="#">
+<div class="flex items-start">
+<div class="mt-0.5 bg-danger/10 p-1.5 rounded-md text-danger mr-3 shrink-0 group-hover:bg-danger group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-sm font-bold text-slate-800 truncate">CNC-03</p>
+<span class="text-xs text-slate-400 font-medium">10:42</span>
+</div>
+<p class="text-sm text-slate-600 line-clamp-2">Tempo ciclo anomalo (+45%) rilevato su operazione di sgrossatura.</p>
+</div>
+</div>
+</a>
+</li>
+<li class="px-3"><div class="h-px bg-slate-100 w-full"></div></li>
+<!-- Alarm Item 2 (Warning) -->
+<li>
+<a class="block p-3 rounded-lg hover:bg-slate-50 transition-colors border-l-2 border-transparent hover:border-warning group" href="#">
+<div class="flex items-start">
+<div class="mt-0.5 bg-warning/10 p-1.5 rounded-md text-warning mr-3 shrink-0 group-hover:bg-warning group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-sm font-bold text-slate-800 truncate">FRES-02</p>
+<span class="text-xs text-slate-400 font-medium">10:15</span>
+</div>
+<p class="text-sm text-slate-600 line-clamp-2">Scarto sopra soglia: 4 pezzi difettosi nell'ultima ora (causale: tolleranza).</p>
+</div>
+</div>
+</a>
+</li>
+<li class="px-3"><div class="h-px bg-slate-100 w-full"></div></li>
+<!-- Info Item -->
+<li>
+<a class="block p-3 rounded-lg hover:bg-slate-50 transition-colors border-l-2 border-transparent hover:border-success group bg-blue-50/30" href="#">
+<div class="flex items-start">
+<div class="mt-0.5 bg-success/10 p-1.5 rounded-md text-success mr-3 shrink-0 group-hover:bg-success group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-sm font-bold text-slate-800 truncate">TORN-01</p>
+<span class="text-xs text-slate-400 font-medium">09:55</span>
+</div>
+<p class="text-sm text-slate-600 line-clamp-2">ODL-2024-008 completato con successo (150/150 pz).</p>
+</div>
+</div>
+</a>
+</li>
+<li class="px-3"><div class="h-px bg-slate-100 w-full"></div></li>
+<!-- Routine Item -->
+<li class="opacity-75">
+<a class="block p-3 rounded-lg hover:bg-slate-50 transition-colors border-l-2 border-transparent group" href="#">
+<div class="flex items-start">
+<div class="mt-0.5 bg-slate-100 p-1.5 rounded-md text-slate-500 mr-3 shrink-0">
+<span class="material-symbols-outlined text-[18px]">info</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-sm font-bold text-slate-700 truncate">Sistema</p>
+<span class="text-xs text-slate-400">08:00</span>
+</div>
+<p class="text-sm text-slate-500 line-clamp-2">Inizio Turno A confermato. Tutti gli operatori loggati.</p>
+</div>
+</div>
+</a>
+</li>
+</ul>
+</div>
+<div class="p-3 border-t border-slate-100 bg-slate-50/50 rounded-b-xl mt-auto">
+<button class="w-full py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-[#1B4F72] transition-colors shadow-sm">Segna tutti come letti</button>
+</div>
+</div>
+</div>
+<!-- BOTTOM: Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-8">
+<!-- LEFT Chart: Produzione Oraria -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-200/60 p-5">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="text-lg font-headline font-bold text-[#1B4F72]">Produzione Oraria</h3>
+<p class="text-xs text-slate-500 font-medium mt-1">Pezzi conformi per ora di turno</p>
+</div>
+<button class="text-slate-400 hover:text-[#1B4F72]"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<!-- Simple CSS Bar Chart -->
+<div class="h-48 flex items-end justify-between px-2 gap-2 mt-4 relative border-b border-slate-200 pb-2">
+<!-- Y-axis labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between text-[10px] text-slate-400 -ml-1 pr-2 w-8 text-right pointer-events-none">
+<span>200</span>
+<span>150</span>
+<span>100</span>
+<span>50</span>
+<span>0</span>
+</div>
+<!-- Grid lines -->
+<div class="absolute left-8 right-0 top-0 h-full flex flex-col justify-between pointer-events-none">
+<div class="w-full border-t border-slate-100"></div>
+<div class="w-full border-t border-slate-100"></div>
+<div class="w-full border-t border-slate-100"></div>
+</div></div></div></div></div></main></div></body></html>

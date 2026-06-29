@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MES Premium - Selezione Macchina</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: "#1B4F72",
+                            50: "#f0f6fa",
+                            100: "#e1edf5",
+                            200: "#c3dbec",
+                            300: "#a5c9e2",
+                            400: "#6aa5ce",
+                            500: "#3081ba",
+                            600: "#2b74a7",
+                            700: "#24618c",
+                            800: "#1d4d70",
+                            900: "#1B4F72",
+                        },
+                        success: "#17A589",
+                        warning: "#F39C12",
+                        danger: "#E74C3C",
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'pattern': "url('https://lh3.googleusercontent.com/aida/AP1WRLvvxxpoFK7Cq8ydqgSJg2ZLvzD7V63WnirSZtEVInEONWKK-_LJ07V1PNY8QNJRqmXw8k0bq6-MiYjgZAEfKx6IG6UiR5oGUuCMVRsv25Nwx6FKQiLX4vhx6cy1Y7Y936zwBzo4IZbSRSWmmXO8zaHgyvyx6kHFmXKCV1mksC5oanRd-W9qoJM2Q0OEh014NncSQNrerTG8oWxuyh3TTGXA9OkD1w81vUvD38kUWFHa4fgp8xAgbi-0OZU')"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-pattern-overlay {
+            background-color: rgba(248, 250, 252, 0.95);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-body antialiased min-h-screen flex relative">
+<!-- Background Pattern -->
+<div class="fixed inset-0 bg-pattern bg-cover bg-center opacity-10 pointer-events-none z-0"></div>
+<!-- SideNavBar -->
+<nav class="h-screen w-64 left-0 top-0 fixed bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col py-6 z-20 shadow-sm relative">
+<div class="px-6 mb-8 flex items-center gap-3">
+<img alt="Factory Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLuLs3uOSCaqs8Tauu5JaEwU6A3BlET0-c62nvchVE5hFn54wvEFXr0e7fbJN9qZdnxnu-Y3ZfYia7sRXoqHiK8EZnCOe-pjZhCIQNKWUZ9sOzLEiJ0lKZxO3IeAoBrPCt8nrqzt8cR3VaUcHTuK41rdhdkjYxoWUU6Juh9Avnve9x44KcDImmnF3yq0t67SUMzMOt7fvF-Jl7WACotclvLa5ULJyGDyq-6bWrhrZxRNxj-gW8ySXE4VROI"/>
+<div>
+<h1 class="text-lg font-headline font-bold text-[#1B4F72]">Plant 01</h1>
+<p class="font-body text-xs text-slate-500">Main Assembly Line</p>
+</div>
+</div>
+<div class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#1B4F72] font-bold border-r-4 border-[#1B4F72] transition-all duration-200" href="#">
+<span class="material-symbols-outlined icon-fill">precision_manufacturing</span>
+<span class="font-medium text-sm">Macchine</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-medium text-sm">Ordini di Lavoro</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="font-medium text-sm">Tracking</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">delete_outline</span>
+<span class="font-medium text-sm">Scarti</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Impostazioni</span>
+</a>
+</div>
+<div class="mt-auto px-6 border-t border-slate-100 pt-4">
+<div class="flex items-center gap-3 mb-4">
+<img class="w-10 h-10 rounded-full object-cover border border-slate-200" data-alt="A professional headshot portrait of an industrial machine operator in a light factory setting. Clean lighting, modern aesthetic. 150 words." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB81kuJso-5Y2-wRhvGNxEEEw7vtMJ_B8jYEnv_6QPphdvneJoErs8nCqXzYtg3LQPZ3deBsjBjNKW_fhGysKiFjcI1YMmOAw0PyH61pru1OoML1dgAN3GW7K_VpWV06ExVaAxlO2f2KAt3T5C0hfaYtWR-X4UIkSwzz6uPdZ-vC2y57cWGpiW0gKpkhm_84VuiKhpF8u9UAP-jPN2lg_0K3E1UlTZC8vsOwopNtkK9e1yEFLO_lXJKFQvkmgk7pvMCTn8KtH2GExE"/>
+<div>
+<p class="text-sm font-bold text-slate-800">Marco Rossi</p>
+<p class="text-xs text-slate-500">Operatore</p>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2 text-sm text-slate-500 hover:text-danger transition-colors">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                Logout
+            </button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="ml-64 flex-1 flex flex-col relative z-10 bg-slate-50/90 min-h-screen">
+<!-- Header / Search Area -->
+<header class="bg-white/80 backdrop-blur-md sticky top-0 z-30 border-b border-slate-200 px-8 py-5 flex items-center justify-between shadow-sm">
+<h2 class="text-2xl font-headline font-bold text-slate-800">Seleziona Macchina</h2>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 border border-slate-200 rounded-lg text-sm w-64 focus:ring-2 focus:ring-primary-400 focus:border-primary-400 bg-white" placeholder="Cerca codice o nome..." type="text"/>
+</div>
+<div class="relative">
+<select class="appearance-none pl-4 pr-10 py-2 border border-slate-200 rounded-lg text-sm bg-white focus:ring-2 focus:ring-primary-400 text-slate-600 font-medium">
+<option>Tutti i Reparti</option>
+<option>Tornitura</option>
+<option>Fresatura</option>
+<option>Stampaggio</option>
+<option>Assemblaggio</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Grid Content -->
+<div class="p-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1 (Libera) -->
+<div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-primary-200 transition-all cursor-pointer group flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-success/10 to-transparent rounded-bl-3xl"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-slate-50 rounded-lg group-hover:bg-primary-50 transition-colors">
+<span class="material-symbols-outlined text-primary-600 text-3xl">precision_manufacturing</span>
+</div>
+<div class="flex items-center gap-1.5 bg-success/10 text-success px-2.5 py-1 rounded-full text-xs font-bold">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+                            Libera
+                        </div>
+</div>
+<div>
+<h3 class="text-xl font-headline font-bold text-slate-800">CNC-01</h3>
+<p class="text-slate-500 text-sm mt-1">Centro di lavoro a 5 assi</p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 text-slate-600 rounded">Reparto Fresatura</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary-500 transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Card 2 (Occupata) -->
+<div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-primary-200 transition-all cursor-pointer group flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-warning/10 to-transparent rounded-bl-3xl"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-slate-50 rounded-lg group-hover:bg-primary-50 transition-colors">
+<span class="material-symbols-outlined text-primary-600 text-3xl">precision_manufacturing</span>
+</div>
+<div class="flex items-center gap-1.5 bg-warning/10 text-warning px-2.5 py-1 rounded-full text-xs font-bold">
+<div class="w-2 h-2 rounded-full bg-warning animate-pulse"></div>
+                            Occupata
+                        </div>
+</div>
+<div>
+<h3 class="text-xl font-headline font-bold text-slate-800">TORN-03</h3>
+<p class="text-slate-500 text-sm mt-1">Tornio a controllo numerico</p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 text-slate-600 rounded">Reparto Tornitura</span>
+<span class="text-xs font-bold text-slate-700">O.L. #4092</span>
+</div>
+</div>
+<!-- Card 3 (In guasto) -->
+<div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-danger/30 transition-all cursor-pointer group flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-danger/10 to-transparent rounded-bl-3xl"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-slate-50 rounded-lg">
+<span class="material-symbols-outlined text-danger text-3xl">build</span>
+</div>
+<div class="flex items-center gap-1.5 bg-danger/10 text-danger px-2.5 py-1 rounded-full text-xs font-bold">
+<div class="w-2 h-2 rounded-full bg-danger"></div>
+                            In guasto
+                        </div>
+</div>
+<div>
+<h3 class="text-xl font-headline font-bold text-slate-800">PRES-02</h3>
+<p class="text-slate-500 text-sm mt-1">Pressa idraulica 500t</p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 text-slate-600 rounded">Reparto Stampaggio</span>
+<span class="text-xs font-medium text-danger">Intervento in corso</span>
+</div>
+</div>
+<!-- Repeat similar cards to fill the 4x3 grid (12 total) -->
+<!-- Card 4 -->
+<div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-primary-200 transition-all cursor-pointer group flex flex-col relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-slate-50 rounded-lg group-hover:bg-primary-50 transition-colors">
+<span class="material-symbols-outlined text-primary-600 text-3xl">conveyor_belt</span>
+</div>
+<div class="flex items-center gap-1.5 bg-success/10 text-success px-2.5 py-1 rounded-full text-xs font-bold">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+                            Libera
+                        </div>
+</div>
+<div>
+<h3 class="text-xl font-headline font-bold text-slate-800">ASS-01</h3>
+<p class="text-slate-500 text-sm mt-1">Linea assemblaggio robotizzata</p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 text-slate-600 rounded">Reparto Assemblaggio</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary-500 transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-primary-200 transition-all cursor-pointer group flex flex-col relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-slate-50 rounded-lg group-hover:bg-primary-50 transition-colors">
+<span class="material-symbols-outlined text-primary-600 text-3xl">precision_manufacturing</span>
+</div>
+<div class="flex items-center gap-1.5 bg-success/10 text-success px-2.5 py-1 rounded-full text-xs font-bold">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+                            Libera
+                        </div>
+</div>
+<div>
+<h3 class="text-xl font-headline font-bold text-slate-800">FRES-02</h3>
+<p class="text-slate-500 text-sm mt-1">Fresatrice verticale</p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 text-slate-600 rounded">Reparto Fresatura</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary-500 transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-primary-200 transition-all cursor-pointer group flex flex-col relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-slate-50 rounded-lg group-hover:bg-primary-50 transition-colors">
+<span class="material-symbols-outlined text-primary-600 text-3xl">precision_manufacturing</span>
+</div>
+<div class="flex items-center gap-1.5 bg-warning/10 text-warning px-2.5 py-1 rounded-full text-xs font-bold">
+<div class="w-2 h-2 rounded-full bg-warning animate-pulse"></div>
+                            Occupata
+                        </div>
+</div>
+<div>
+<h3 class="text-xl font-headline font-bold text-slate-800">TORN-01</h3>
+<p class="text-slate-500 text-sm mt-1">Tornio parallelo pesante</p>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 text-slate-600 rounded">Reparto Tornitura</span>
+<span class="text-xs font-bold text-slate-700">O.L. #4105</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

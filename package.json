@@ -1,0 +1,18 @@
+{
+  "name": "mes-platform",
+  "version": "1.0.0",
+  "description": "Manufacturing Execution System - Piattaforma di Gestione Produzione",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "socket.io": "^4.8.0"
+  }
+}
